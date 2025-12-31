@@ -1,0 +1,33 @@
+<div class="container my-5">
+
+  <h2>Student List</h2>
+  
+  <table class="table table-striped" >
+    <thead>
+      <tr> 
+        <th>ID</th>
+        <th>Name</th>
+        <th>Date of Birth</th>
+        <th>Phone</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let student of studentsList">
+        <td>{{ student.id }}</td>
+        <td>{{ student.name }}</td>
+        <td>{{ student.dateOfBirth | date:'yyyy-MM-dd' }}</td>
+        <td>{{ student.phone }}</td>
+      </tr>
+    </tbody>
+  </table>  
+ 
+  <!-- <p *ngIf="studentsList && studentsList.length === 0">
+    No students available.
+  </p> -->
+</div>
+{{studentsList | json}}
+@for (item of studentsList; track item.name) {
+<li>{{ item.name }}</li>
+} @empty {
+<li>There are no items.</li>
+}
